@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <!-- Tailwind Output -->
+  <link href="./dist/output.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+
+<body class="bg-gray-100 dark:bg-[#0F172A] font-[Inter] transition-colors duration-300">
+
+<!-- ================= NAVBAR ================= -->
+<header class="bg-white dark:bg-[#1E293B] border-b border-gray-200 dark:border-slate-700 px-4 md:px-6 py-4 flex items-center justify-between">
+
+  <!-- Logo -->
+  <div class="flex items-center gap-2">
+    <img src="./assets/images/logo.svg" class="h-8 w-8" />
+    <span class="text-lg md:text-xl font-semibold text-gray-900 dark:text-white">
+      Circle Soft
+    </span>
+  </div>
+
+  <!-- Search (hidden on small screens to save space) -->
+  <div class="flex-1 px-4 md:px-10 hidden md:block">
+    <input type="text"
+      placeholder="Search..."
+      class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-slate-700 border border-gray-200 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+  </div>
+
+  <!-- Right Icons -->
+  <div class="flex items-center gap-4 md:gap-6">
+    <button id="themeToggle"
+      class="p-2 bg-gray-100 dark:bg-slate-700 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-600 transition">
+      🌙
+    </button>
+
+    <div class="relative">
+      🔔
+      <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+    </div>
+  </div>
+
+</header>
+
+
+<!-- ================= BODY ================= -->
+<div class="flex min-h-[calc(100vh-72px)]">
+
+  <!-- ================= SIDEBAR ================= -->
+  <!-- Hidden on mobile/tablet, visible on desktop -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white dark:bg-[#1E293B] border-r border-gray-200 dark:border-slate-700 p-6">
+
+    <!-- Profile -->
+    <div class="flex items-center gap-3 p-4">
+      <img src="./assets/images/avatar.png"
+        class="w-10 h-10 rounded-full" />
+
+      <div>
+        <p class="font-medium text-gray-900 dark:text-white">
+          Gavana
+        </p>
+
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          HR Manager
+        </p>
+      </div>
+
+      <button class="ml-auto text-gray-400">•••</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex flex-col gap-2 text-sm">
+
+      <a href="#"
+        class="flex items-center gap-3 px-3 py-3 rounded-lg bg-purple-100 dark:bg-purple-600/20 text-purple-600 dark:text-purple-400 font-medium">
+        Dashboard
+      </a>
+
+      <a href="#" class="px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Finance
+      </a>
+
+      <a href="#" class="px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Employees
+      </a>
+
+      <a href="#" class="px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Company
+      </a>
+
+      <a href="#" class="px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Candidate
+      </a>
+
+      <a href="#" class="px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Calendar
+      </a>
+
+    </nav>
+
+    <!-- Bottom -->
+    <div class="mt-auto pt-8 border-t border-gray-200 dark:border-slate-700 space-y-2">
+      <a href="#" class="block px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Profile
+      </a>
+
+      <a href="#" class="block px-3 py-3 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+        Setting
+      </a>
+    </div>
+
+  </aside>
+
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-1 p-4 md:p-6">
+
+    <!-- ================= STATS CARDS ================= -->
+    <!-- Responsive grid: 1 column mobile, 2 tablet, 4 desktop -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-5">
+
+      <!-- Card -->
+      <div class="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-lg p-3">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Total Employees
+          </p>
+          <span class="text-[11px] bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">
+            +10.0%
+          </span>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+          856
+        </h3>
+
+        <p class="text-xs text-gray-400 mt-1">
+          Employee
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-lg p-3">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Job View
+          </p>
+
+          <span class="text-[11px] bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">
+            +22.0%
+          </span>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+          3,342
+        </h3>
+
+        <p class="text-xs text-gray-400 mt-1">
+          Viewers
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-lg p-3">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Job Applied
+          </p>
+
+          <span class="text-[11px] bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">
+            +12.0%
+          </span>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+          77
+        </h3>
+
+        <p class="text-xs text-gray-400 mt-1">
+          Applicants
+        </p>
+      </div>
+
+      <!-- Card -->
+      <div class="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-lg p-3">
+        <div class="flex justify-between items-center mb-2">
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Resigned Employees
+          </p>
+
+          <span class="text-[11px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-medium">
+            -7.0%
+          </span>
+        </div>
+
+        <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
+          17
+        </h3>
+
+        <p class="text-xs text-gray-400 mt-1">
+          Employee
+        </p>
+      </div>
+
+    </div>
+
+
+    <!-- ================= JOB STATISTICS ================= -->
+    <!-- Chart container scrolls on mobile if needed -->
+    <div class="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-lg p-3 mb-5 overflow-x-auto">
+
+      <div class="flex justify-between items-center mb-4">
+
+        <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200">
+          Job Statistics
+        </h2>
+
+        <div class="flex items-center gap-3 md:gap-4 text-xs">
+
+          <div class="flex items-center gap-1">
+            <span class="w-3 h-3 bg-gray-300 rounded-sm"></span>
+            <span class="text-gray-500">Job View</span>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <span class="w-3 h-3 bg-purple-600 rounded-sm"></span>
+            <span class="text-gray-500">Job Applied</span>
+          </div>
+
+          <button class="bg-gray-100 dark:bg-slate-700 px-3 py-1 rounded-md text-xs">
+            This Month ▼
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="flex gap-3 min-w-[500px]">
+
+        <!-- Y Axis -->
+        <div class="flex flex-col justify-between text-xs text-gray-400 pt-4 pb-6">
+          <span>100</span>
+          <span>80</span>
+          <span>60</span>
+          <span>40</span>
+          <span>20</span>
+        </div>
+
+        <div class="flex-1 relative">
+
+          <div class="absolute inset-0 flex flex-col justify-between pt-4 pb-6 pointer-events-none">
+            <div class="border-t border-dashed border-gray-300 dark:border-slate-600"></div>
+            <div class="border-t border-dashed border-gray-300 dark:border-slate-600"></div>
+            <div class="border-t border-dashed border-gray-300 dark:border-slate-600"></div>
+            <div class="border-t border-dashed border-gray-300 dark:border-slate-600"></div>
+            <div class="border-t border-dashed border-gray-300 dark:border-slate-600"></div>
+          </div>
+
+          <img src="./assets/images/chart.png"
+            class="w-full object-contain relative z-10"
+            alt="chart">
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= BOTTOM SECTION ================= -->
+    <!-- Stack vertically on mobile, side-by-side on desktop -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+
+      <!-- Employee Status -->
+      <div class="lg:col-span-2 bg-white dark:bg-[#111827] rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+
+          <h2 class="text-xl font-semibold text-gray-900 dark:text-white">
+            Employee Status
+          </h2>
+
+          <button class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg text-sm">
+            Filter & Short
+          </button>
+
+        </div>
+
+        <!-- Table scrolls horizontally on mobile -->
+        <div class="overflow-x-auto">
+
+          <table class="w-full text-sm min-w-[600px]">
+
+            <thead class="text-gray-400 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700">
+              <tr class="text-left">
+                <th class="pb-3">Employee Name</th>
+                <th class="pb-3">Department</th>
+                <th class="pb-3">Age</th>
+                <th class="pb-3">Discipline</th>
+                <th class="pb-3">Status</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+
+              <tr class="text-gray-800 dark:text-gray-200">
+
+                <td class="flex items-center gap-3 py-4">
+                  <img src="./assets/images/emp1.png" class="w-8 h-8 rounded-full">
+                  Justin Lipshutz
+                </td>
+
+                <td>Marketing</td>
+                <td>22</td>
+
+                <td class="font-medium">
+                  <span class="text-green-500">+</span>100%
+                </td>
+
+                <td>
+                  <span class="bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 px-3 py-1 rounded-lg text-xs">
+                    Permanent
+                  </span>
+                </td>
+
+              </tr>
+
+              <tr class="text-gray-800 dark:text-gray-200">
+
+                <td class="flex items-center gap-3 py-4">
+                  <img src="./assets/images/emp2.png" class="w-8 h-8 rounded-full">
+                  Marcus Culhane
+                </td>
+
+                <td>Finance</td>
+                <td>24</td>
+
+                <td class="font-medium">
+                  <span class="text-green-500">+</span>95%
+                </td>
+
+                <td>
+                  <span class="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-3 py-1 rounded-lg text-xs">
+                    Contract
+                  </span>
+                </td>
+
+              </tr>
+
+              <tr class="text-gray-800 dark:text-gray-200">
+
+                <td class="flex items-center gap-3 py-4">
+                  <img src="./assets/images/emp3.png" class="w-8 h-8 rounded-full">
+                  Leo Stanton
+                </td>
+
+                <td>R&D</td>
+                <td>28</td>
+
+                <td class="font-medium">
+                  <span class="text-green-500">+</span>89%
+                </td>
+
+                <td>
+                  <span class="bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 px-3 py-1 rounded-lg text-xs">
+                    Permanent
+                  </span>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+      <!-- Employee Composition -->
+      <div class="bg-white dark:bg-[#111827] rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 flex flex-col items-center">
+
+        <h2 class="text-xl font-semibold mb-6 text-gray-900 dark:text-white">
+          Employee Composition
+        </h2>
+
+        <img src="./assets/images/composition.png" class="w-36 md:w-44">
+
+        <p class="text-gray-400 mt-4 text-sm">
+          856 employee total
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+
+<script>
+  const toggleBtn = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  toggleBtn.addEventListener('click', () => {
+    html.classList.toggle('dark');
+  });
+</script>
+
+</body>
+
+</html>
